@@ -15,7 +15,7 @@ from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.metrics import roc_auc_score
 
 H = 21 # prediction window is 21 trading days (about 1 month)
-green, red, gold, dark = "#4C9F70", "#C8452D", "#E8A33D", "#2B2B2B"
+green, red, gold, dark = "#47A282", "#CA3319", "#E8C93D", "#2B2B2B"
 plt.style.use("seaborn-v0_8-whitegrid")
 os.makedirs("data", exist_ok=True)
 
@@ -179,13 +179,13 @@ def plot_stock(name):
     plt.savefig(f"stock_{symbol}.png", dpi=200)
 
     uptrend = price.iloc[-1] > avg50.iloc[-1]
-    print(f"\nTrend: price is {'above' if uptrend else 'below'} its 50-day average "
+    print(f"\nTrend: Price is {'above' if uptrend else 'below'} its 50-day average "
           f"({'uptrend' if uptrend else 'downtrend'}).")
     print(f"Model: {p_up:.0%} chance of being higher in a month; estimated price ₹{est:,.0f} "
           f"({pred_return:+.1%}).")
     print("The model", "AGREES with" if uptrend == (p_up >= 0.5) else "DISAGREES with", "the trend.")
     print("Reliability:", "some skill on unseen data." if auc >= 0.55
-          else "weak (close to a coin flip), so don't read much into it.")
+          else "weak (close to a coin flip), so do not read much into it.")
     plt.show()
 
 while True:
